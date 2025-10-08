@@ -1,0 +1,18 @@
+=== AWS Weather Lambda Project - Cleanup Checklist ===
+Created: $(date)
+User: Programing-user
+Region: us-east-1
+
+Resources to Delete After Project:
+[ ] CloudShell files: ~/weather-lambda-project
+[ ] GitHub repository: weather-lambda-project  
+[ ] S3 Bucket: (will be noted)
+[ ] Lambda Function: NYC-Weather-Lambda
+[ ] API Gateway: (will be noted)
+[ ] CodePipeline: Weather-Lambda-Pipeline
+[ ] CodeBuild: Weather-Lambda-Build
+[ ] CloudFormation Stack: Weather-Lambda-Stack
+[ ] IAM Roles: (will be listed)
+[ ] OpenWeatherMap API Key
+
+Cleanup Commands: Will be provided at end

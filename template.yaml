@@ -1,0 +1,47 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: 'AWS::Serverless-2016-10-31'
+Description: 'Weather Lambda Function Deployment'
+
+Parameters:
+  WeatherApiKey:
+    Type: String
+    Description: OpenWeatherMap API Key
+    NoEcho: true
+
+Globals:
+  Function:
+    Timeout: 30
+    MemorySize: 128
+    Runtime: python3.9
+
+Resources:
+  WeatherLambdaFunction:
+    Type: 'AWS::Serverless::Function'
+    Properties:
+      FunctionName: NYC-Weather-Lambda
+      CodeUri: src/
+      Handler: lambda_function.lambda_handler
+      Environment:
+        Variables:
+          WEATHER_API_KEY: !Ref WeatherApiKey
+      Events:
+        ApiEvent:
+          Type: Api
+          Properties:
+            Path: /weather
+            Method: GET
+
+  LambdaLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${WeatherLambdaFunction}'
+      RetentionInDays: 7
+
+Outputs:
+  ApiUrl:
+    Description: "API Gateway endpoint URL"
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/weather"
+  
+  FunctionArn:
+    Description: "Lambda Function ARN"
+    Value: !GetAtt WeatherLambdaFunction.Arn
